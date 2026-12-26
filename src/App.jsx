@@ -487,6 +487,76 @@ function ProjectSlider() {
   );
 }
 
+function MembersSection() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div className="members-growth reveal">
+        <div className="growth-stats">
+          <div className="growth-stat">
+            <strong>10</strong>
+            <span>Members in 2025</span>
+          </div>
+          <div className="growth-mid" aria-hidden="true">
+            <svg viewBox="0 0 48 24" width="64" height="32">
+              <path
+                d="M2 12h40M32 3l10 9-10 9"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <em>6x growth</em>
+          </div>
+          <div className="growth-stat">
+            <strong>60</strong>
+            <span>Members in 2026</span>
+          </div>
+        </div>
+        <p>
+          Since our founding in 2025 with just 10 members, Next Gen Leos has experienced
+          tremendous growth, expanding to a community of 60 members by 2026. In just one
+          year, our membership has grown sixfold, reflecting the enthusiasm and shared
+          passion of young leaders eager to make a difference.
+        </p>
+      </div>
+
+      <div className="members-more">
+        <button
+          type="button"
+          className={`members-toggle ${open ? "open" : ""}`}
+          aria-expanded={open}
+          aria-controls="member-panel"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span>{open ? "Hide Members" : "View Our Members"}</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M5 9l7 7 7-7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <div id="member-panel" className={`member-panel ${open ? "open" : ""}`}>
+          <div className="member-panel-inner">
+            <ul className="member-list">
+              {MEMBERS.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
 const STATUS_TEXT = {
   sent: "Thank you. Your message has been sent.",
   preview: "This form isn’t connected yet, so nothing was sent.",
@@ -829,11 +899,7 @@ export default function App() {
             <h2>Our Members</h2>
           </div>
 
-          <ul className="member-list reveal">
-            {MEMBERS.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
+          <MembersSection />
         </div>
       </section>
 

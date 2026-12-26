@@ -1354,3 +1354,128 @@
 @media (max-width: 900px) {
   .press-grid { grid-template-columns: 1fr; gap: 48px; }
 }
+/* ---------- members: growth statement + expandable list ---------- */
+.members-growth {
+  max-width: 880px;
+  margin: 0 auto clamp(36px, 5vh, 56px);
+  text-align: center;
+}
+.growth-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 48px);
+}
+.growth-stat strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(4.2rem, 12vw, 8rem);
+  line-height: 0.95;
+  color: var(--yellow);
+}
+.growth-stat span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.growth-mid {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #fff;
+}
+.growth-mid em {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-style: normal;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--red);
+}
+.members-growth p {
+  max-width: 62ch;
+  margin: 32px auto 0;
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.members-more {
+  display: grid;
+  justify-items: center;
+}
+.members-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 26px;
+  border: 3px solid var(--yellow);
+  border-radius: 4px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.members-toggle:hover {
+  background: var(--yellow);
+  color: var(--navy);
+}
+.members-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.members-toggle svg {
+  transition: transform 0.3s ease;
+}
+.members-toggle.open svg {
+  transform: rotate(180deg);
+}
+
+.member-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  visibility: hidden;
+  transition: grid-template-rows 0.45s ease, visibility 0s linear 0.45s;
+}
+.member-panel.open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.45s ease, visibility 0s;
+}
+.member-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.member-panel .member-list {
+  padding: 40px 6px 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .member-panel,
+  .member-panel.open,
+  .members-toggle svg {
+    transition: none;
+  }
+}
+@media (max-width: 560px) {
+  .growth-stats {
+    gap: 10px;
+  }
+  .growth-mid svg {
+    width: 40px;
+  }
+}
