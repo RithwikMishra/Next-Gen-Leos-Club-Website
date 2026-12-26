@@ -30,13 +30,19 @@ import "./App.css";
 
 const LINKS = [
   { id: "home", label: "Home" },
-  { id: "who", label: "Who We Are" },
+  { id: "who", label: "About Us" },
   { id: "projects", label: "Projects" },
   { id: "board", label: "Board" },
   { id: "members", label: "Members" },
-  { id: "links", label: "Links" },
+  { id: "links", label: "Resources" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/nextgenleoclub/" },
     { id: "contact", label: "Contact Us" },
+];
+
+const LEO = [
+  { letter: "L", word: "Leadership" },
+  { letter: "E", word: "Experience" },
+  { letter: "O", word: "Opportunity" },
 ];
 
 const TAGLINE = ["Empowering youth", "Driving change", "Making a difference"];
@@ -827,6 +833,42 @@ export default function App() {
               passionate about service, personal growth, and creating a positive
               impact in their communities.
             </p>
+          </div>
+        </div>
+
+        <div className="wrap leo">
+          <div className="section-head center reveal">
+            <span className="rule" />
+            <h2>What LEO Means</h2>
+          </div>
+
+          <ul className="leo-cards">
+            {LEO.map((x, i) => (
+              <li className="leo-card reveal" key={x.letter} style={{ "--d": `${i * 100}ms` }}>
+                <span className="leo-letter">{x.letter}</span>
+                <span className="leo-word">{x.word}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="leo-copy reveal">
+            <div className="leo-facts">
+              <span>Youth division of the Waxhaw Lions Club</span>
+              <span>Ages 12–18</span>
+            </div>
+            <p>
+              Next Gen Leos Club is a youth-led service organization dedicated to developing
+              tomorrow’s leaders through Leadership, Experience, and Opportunity. As part of
+              the youth division of the Waxhaw Lions Club, we empower young individuals, ages
+              12–18, to take initiative, serve their communities, and create meaningful
+              change. Through community service projects, leadership development, and
+              collaboration, members gain valuable experiences and turn their ideas into
+              action.
+            </p>
+            <blockquote className="leo-mission">
+              Our mission is to inspire the next generation to lead with purpose, serve with
+              compassion, and make a lasting impact.
+            </blockquote>
           </div>
         </div>
       </section>
