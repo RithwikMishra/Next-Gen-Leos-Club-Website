@@ -137,7 +137,7 @@ const IMPORTANT_LINKS = [
   the quotes below. Until you do, the form shows a "not connected yet" message
   instead of sending anything.
 */
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/xwlbwzlr";
 
 /*
   Board members, in display order.
@@ -495,6 +495,7 @@ const STATUS_TEXT = {
 
 function ContactForm() {
   const [status, setStatus] = useState("idle");
+  const [errorText, setErrorText] = useState("");
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -514,6 +515,12 @@ function ContactForm() {
         form.reset();
         setStatus("sent");
       } else {
+        let detail = "";
+        try {
+          const data = await res.json();
+          detail = data.errors ? data.errors.map((x) => x.message).join(" ") : data.error || "";
+        } catch {}
+        setErrorText(detail);
         setStatus("error");
       }
     } catch {
@@ -524,6 +531,9 @@ function ContactForm() {
   return (
     <form className="contact-card" onSubmit={onSubmit}>
       <h2>Contact Us</h2>
+
+      {/* hidden spam trap: real visitors never see or fill this in */}
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
 
       <div className="fields">
         <label className="field">
@@ -549,7 +559,7 @@ function ContactForm() {
           {status === "sending" ? "Sending…" : "Send Message"}
         </button>
         <p className="form-status" role="status" aria-live="polite">
-          {STATUS_TEXT[status]}
+          {status === "error" && errorText ? `${STATUS_TEXT.error} (${errorText})` : STATUS_TEXT[status]}
         </p>
       </div>
     </form>
@@ -654,7 +664,7 @@ export default function App() {
                   href={external ? l.href : `#${l.id}`}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className={`${active === l.id ? "on" : ""} ${l.id === "contact" ? "cta" : ""}`}
+                  className={active === l.id ? "on" : ""}
                   onClick={() => setMenuOpen(false)}
                 >
                   {l.label}

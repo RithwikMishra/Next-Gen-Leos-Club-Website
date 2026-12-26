@@ -223,20 +223,6 @@
 .nav a.on {
   border-bottom-color: var(--yellow);
 }
-.nav a.cta {
-  margin-left: 6px;
-  padding: 9px 18px;
-  border: 3px solid var(--red);
-  border-radius: 4px;
-  background: var(--red);
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-.nav a.cta:hover {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--navy);
-}
-
 .menu-btn {
   display: none;
   position: relative;
@@ -1191,10 +1177,6 @@
   .nav a.on {
     color: var(--yellow);
     border-bottom-color: var(--yellow);
-  }
-  .nav a.cta {
-    margin: 14px 0 0;
-    text-align: center;
   }
 }
 
