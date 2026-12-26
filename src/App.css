@@ -1149,7 +1149,7 @@
 }
 
 /* ---------- tablet and phone ---------- */
-@media (max-width: 1250px) {
+@media (max-width: 1320px) {
   .menu-btn {
     display: block;
   }
@@ -1568,4 +1568,60 @@
   .leo-cards {
     grid-template-columns: 1fr;
   }
+}
+/* ---------- Waxhaw Lions Club link ---------- */
+.leo-facts a {
+  padding: 7px 16px;
+  border-radius: 4px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--yellow);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.leo-facts a:hover {
+  color: #fff;
+  background: var(--red);
+}
+.leo-link {
+  margin-top: 40px;
+}
+
+/* ---------- podcast ---------- */
+.podcast {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+}
+.podcast-inner {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.podcast-icon {
+  color: var(--yellow);
+}
+.podcast h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.podcast-soon {
+  padding: 8px 22px;
+  border: 3px solid var(--yellow);
+  border-radius: 4px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yellow);
 }

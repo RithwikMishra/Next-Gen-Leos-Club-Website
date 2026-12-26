@@ -34,6 +34,7 @@ const LINKS = [
   { id: "projects", label: "Projects" },
   { id: "board", label: "Board" },
   { id: "members", label: "Members" },
+  { id: "podcast", label: "Podcast" },
   { id: "links", label: "Resources" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/nextgenleoclub/" },
     { id: "contact", label: "Contact Us" },
@@ -48,8 +49,10 @@ const LEO = [
 const TAGLINE = ["Empowering youth", "Driving change", "Making a difference"];
 
 /* Registration form button (the big photo banner near the top) */
-const REGISTRATION_LINK =
-  "https://drive.google.com/file/d/1bonAe-IjNE-rFu1dmdAyU3p7nHyDo_1U/view";
+const REGISTRATION_LINK = "/membership-form.pdf";
+
+/* The sponsoring Lions club */
+const LIONS_LINK = "https://waxhawlionsclub.org/";
 
 /* Project slider. To change a button's wording, edit its "button" line. */
 const PROJECTS = [
@@ -654,7 +657,7 @@ export default function App() {
 
   /* Highlight the nav link for the section in the middle of the screen */
   useEffect(() => {
-    const ids = ["home", "together", "who", "projects", "featured", "board", "members", "links", "contact"];
+    const ids = ["home", "together", "who", "projects", "featured", "board", "members", "podcast", "links", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -853,7 +856,9 @@ export default function App() {
 
           <div className="leo-copy reveal">
             <div className="leo-facts">
-              <span>Youth division of the Waxhaw Lions Club</span>
+              <a href={LIONS_LINK} target="_blank" rel="noopener noreferrer">
+                Youth division of the Waxhaw Lions Club
+              </a>
               <span>Ages 12–18</span>
             </div>
             <p>
@@ -869,6 +874,14 @@ export default function App() {
               Our mission is to inspire the next generation to lead with purpose, serve with
               compassion, and make a lasting impact.
             </blockquote>
+            <a
+              className="btn btn-yellow leo-link"
+              href={LIONS_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit the Waxhaw Lions Club <Arrow />
+            </a>
           </div>
         </div>
       </section>
@@ -942,6 +955,25 @@ export default function App() {
           </div>
 
           <MembersSection />
+        </div>
+      </section>
+
+      {/* ---------- podcast ---------- */}
+      <section className="section podcast" id="podcast">
+        <div className="wrap podcast-inner reveal">
+          <svg className="podcast-icon" viewBox="0 0 24 24" width="64" height="64" aria-hidden="true">
+            <rect x="9" y="2.5" width="6" height="12" rx="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            <path
+              d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <h2>Podcast</h2>
+          <span className="podcast-soon">Coming Soon</span>
         </div>
       </section>
 
